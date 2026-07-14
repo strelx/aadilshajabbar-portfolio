@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aadil Sha Jabbar — Mechanical & QA/QC Engineer Portfolio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for engineering/social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* ---------- Design System & CSS Variables ---------- */
+    :root {
+      --bg-dark: #070a13;
+      --bg-card: rgba(15, 23, 42, 0.45);
+      --bg-card-hover: rgba(30, 41, 59, 0.7);
+      
+      /* ADNOC Navy & Cyber Cyber-blue theme */
+      --primary: #00e5ff;       /* Neon Cyan */
+      --secondary: #0056b3;     /* Engineering Blue */
+      --accent: #f59e0b;        /* Warning/Inspection Gold */
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --border-glow: 1px solid rgba(0, 229, 255, 0.15);
+      --border-glass: 1px solid rgba(255, 255, 255, 0.05);
+      --glow: 0 0 20px rgba(0, 229, 255, 0.15);
+      --glow-strong: 0 0 30px rgba(0, 229, 255, 0.35);
+      
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ---------- Base Reset & Styling ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) var(--bg-dark);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 86, 179, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.004) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.004) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 229, 255, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
+
+    /* ---------- Typography Utilities ---------- */
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+    }
+
+    /* ---------- Layout Blocks ---------- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    /* ---------- Glassmorphic Panel Base ---------- */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: var(--border-glass);
+      border-radius: 16px;
+      padding: 32px;
+      transition: var(--transition);
+    }
+
+    .glass-panel:hover {
+      border: var(--border-glow);
+      box-shadow: var(--glow);
+      background: var(--bg-card-hover);
+    }
+
+    /* ---------- Navigation Bar ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7, 10, 19, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: var(--border-glass);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid var(--primary);
+      padding: 8px 18px;
+      border-radius: 30px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--primary);
+      color: var(--bg-dark);
+      box-shadow: var(--glow-strong);
+    }
+
+    /* ---------- Hero Section ---------- */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 30px;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-status .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-family: var(--font-heading);
+      height: 38px;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg-dark);
+      border: 1px solid var(--primary);
+      box-shadow: var(--glow);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: var(--glow-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* 3D Widget Visualizer in Hero */
+    .hero-visualizer {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: var(--border-glass);
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.8) 0%, rgba(7, 10, 19, 0.95) 100%);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .canvas-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .canvas-overlay h4 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .canvas-overlay p {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      margin-top: 4px;
+    }
+
+    /* ---------- CAD 3D Sandbox Area ---------- */
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 60px auto;
+    }
+
+    .cad-sandbox-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+    }
+
+    .cad-viewport-wrapper {
+      position: relative;
+      height: 500px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: var(--border-glass);
+      background: #090e1a;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    #cad-canvas {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #cad-canvas:active {
+      cursor: grabbing;
+    }
+
+    .cad-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: var(--border-glass);
+      border-radius: 30px;
+      padding: 8px 16px;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .cad-btn {
+      background: rgba(255,255,255,0.05);
+      border: none;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cad-btn:hover {
+      background: var(--primary);
+      color: var(--bg-dark);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    .cad-btn.active {
+      background: var(--primary);
+      color: var(--bg-dark);
+    }
+
+    .cad-info-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cad-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: rgba(15, 23, 42, 0.3);
+      border: var(--border-glass);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .info-card h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card p {
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Project Progress S-Curve Simulator ---------- */
+    .scurve-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .scurve-chart-box {
+      background: rgba(15, 23, 42, 0.4);
+      border: var(--border-glass);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .scurve-slider-wrap {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scurve-slider-wrap label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .scurve-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .scurve-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+      transition: transform 0.1s ease;
+    }
+
+    .scurve-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .phase-display {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .phase-badge {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+
+    .phase-info h3 {
+      font-size: 1.8rem;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .phase-tasks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phase-tasks li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .phase-tasks li i {
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* ---------- Interactive Punch List Game ---------- */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+    }
+
+    .db-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: rgba(15, 23, 42, 0.3);
+      border: var(--border-glass);
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .metric-card h5 {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .metric-num {
+      font-size: 2.2rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .metric-num.highlight {
+      color: var(--primary);
+    }
+
+    .metric-num.warning-color {
+      color: var(--accent);
+    }
+
+    .progress-radial-box {
+      grid-column: span 2;
+      background: rgba(15, 23, 42, 0.3);
+      border: var(--border-glass);
+      padding: 24px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .progress-bar-container {
+      flex: 1;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+    }
+
+    .bar-outer {
+      height: 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-inner {
+      height: 100%;
+      width: 99.99%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .punch-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .punch-list-title {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .punch-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.4);
+      border: var(--border-glass);
+      padding: 16px;
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+
+    .punch-item:hover {
+      border-color: rgba(0, 229, 255, 0.3);
+      transform: translateX(4px);
+    }
+
+    .punch-item.resolved {
+      opacity: 0.6;
+      border-color: rgba(34, 197, 94, 0.2);
+    }
+
+    .punch-item.resolved .punch-desc {
+      text-decoration: line-through;
+    }
+
+    .punch-check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .punch-check-btn:hover {
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .punch-item.resolved .punch-check-btn {
+      border-color: #22c55e;
+      background: #22c55e;
+      color: var(--bg-dark);
+    }
+
+    .punch-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--primary);
+    }
+
+    .punch-desc {
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .punch-loc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .punch-severity {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .punch-severity.b {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent);
+    }
+
+    .punch-severity.c {
+      background: rgba(0, 86, 179, 0.1);
+      border: 1px solid rgba(0, 86, 179, 0.3);
+      color: #38bdf8;
+    }
+
+    .completion-alert {
+      margin-top: 16px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #4ade80;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    .completion-alert.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ---------- Skills Interactive Grid ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .skill-tag {
+      background: rgba(255,255,255,0.03);
+      border: var(--border-glass);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      transition: var(--transition);
+    }
+
+    .skill-tag:hover {
+      background: rgba(0, 229, 255, 0.05);
+      border-color: rgba(0, 229, 255, 0.2);
+      color: var(--text-main);
+    }
+
+    /* ---------- Experience Timeline ---------- */
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 31px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary) 0%, rgba(0, 86, 179, 0.1) 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 80px;
+      margin-bottom: 48px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 20px;
+      top: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 3px solid var(--primary);
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .timeline-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      transform: scale(1.2);
+      box-shadow: var(--glow-strong);
+    }
+
+    .timeline-card {
+      cursor: pointer;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .job-title {
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .job-title span {
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-family: var(--font-heading);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .job-meta {
+      text-align: right;
+    }
+
+    .job-date {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .job-loc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .job-desc-short {
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    .job-expand-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      transition: var(--transition);
+    }
+
+    .job-expand-btn i {
+      transition: transform 0.3s ease;
+    }
+
+    .job-details-expand {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .job-details-expand ul {
+      margin-top: 16px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .job-details-expand li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .job-details-expand li i {
+      color: var(--primary);
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    .timeline-item.expanded .job-details-expand {
+      max-height: 800px;
+    }
+
+    .timeline-item.expanded .job-expand-btn i {
+      transform: rotate(180deg);
+    }
+
+    /* ---------- Projects Visual Cards ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .project-icon {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .project-patent-badge {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    /* ---------- Certifications Bar & Education ---------- */
+    .cert-edu-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+    }
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cert-item {
+      background: rgba(15, 23, 42, 0.3);
+      border: var(--border-glass);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .cert-item:hover {
+      border-color: rgba(0, 229, 255, 0.25);
+      transform: translateY(-2px);
+      background: rgba(15, 23, 42, 0.50);
+    }
+
+    .cert-icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .cert-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cert-issuer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .edu-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .edu-item {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid var(--primary);
+    }
+
+    .edu-degree {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .edu-school {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .edu-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ---------- Contact Panel & Footer ---------- */
+    .contact-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+      margin-bottom: 48px;
+    }
+
+    .contact-card {
+      background: rgba(15, 23, 42, 0.35);
+      border: var(--border-glass);
+      border-radius: 12px;
+      padding: 24px;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .contact-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--glow);
+      transform: translateY(-4px);
+    }
+
+    .contact-card i {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .contact-card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card h4 {
+      font-size: 1.1rem;
+    }
+
+    footer {
+      border-top: var(--border-glass);
+      padding: 40px 0;
+      text-align: center;
+      background: #04060b;
+    }
+
+    footer p {
+      font-size: 0.85rem;
+    }
+
+    footer .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    footer .socials a {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    footer .socials a:hover {
+      color: var(--primary);
+    }
+
+    /* Pulse animation */
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+      }
+    }
+
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-visualizer {
+        height: 350px;
+      }
+      .cad-sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .scurve-panel {
+        grid-template-columns: 1fr;
+      }
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .cert-edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      .nav-links {
+        display: none; /* simple stack or hamburger can be added */
+      }
+      section {
+        padding: 60px 0;
+      }
+      .timeline::before {
+        left: 21px;
+      }
+      .timeline-item {
+        padding-left: 50px;
+      }
+      .timeline-dot {
+        left: 10px;
+      }
+      .cert-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-compass-drafting"></i>
+        <span>AADIL SHA</span> JABBAR
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Overview</a></li>
+        <li><a href="#cad-sandbox">3D Blueprint</a></li>
+        <li><a href="#planning-dashboard">Project Controls</a></li>
+        <li><a href="#skills">Competencies</a></li>
+        <li><a href="#experience">Timeline</a></li>
+        <li><a href="#projects">Innovations</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Connect</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge-status">
+          <div class="pulse-dot"></div>
+          Active Status: Open to UAE Opportunities
+        </div>
+        <h1 class="hero-title gradient-text">Mechanical & QA/QC Engineer</h1>
+        <div class="hero-subtitle" id="typed-subtitle"></div>
+        <p class="hero-desc">
+          Mechanical Engineer with 3+ years of UAE experience specializing in execution, quality control (QA/QC), system handover, and progress scheduling for large-scale EPC offshore and onshore Oil & Gas operations. Expert at bridging construction verification with planning data.
+        </p>
+        <div class="hero-buttons">
+          <a href="#cad-sandbox" class="btn btn-primary">
+            Explore 3D Sandbox <i class="fa-solid fa-cube"></i>
+          </a>
+          <a href="#experience" class="btn btn-secondary">
+            View Journey <i class="fa-solid fa-timeline"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Interactive Hero Wireframe Box -->
+      <div class="hero-visualizer" id="hero-3d-box">
+        <div class="canvas-overlay">
+          <h4><i class="fa-solid fa-network-wired"></i> System Render</h4>
+          <p class="mono">FLUID DYNAMICS / STRUCTURAL LATTICE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAD 3D Sandbox Section -->
+  <section id="cad-sandbox" style="border-top: var(--border-glass);">
+    <div class="container">
+      <h2 class="section-title gradient-text">Interactive 3D Blueprint Sandbox</h2>
+      <p class="section-subtitle">
+        Interact directly with this real-time render representing a piping layout manifold. Pan, rotate, zoom, or toggle styles to inspect structural details.
+      </p>
+      
+      <div class="cad-sandbox-grid">
+        <!-- Interactive Canvas -->
+        <div class="cad-viewport-wrapper">
+          <div class="canvas-overlay">
+            <h4><i class="fa-solid fa-code-branch"></i> Pipeline Manifold</h4>
+            <p class="mono" id="cad-coordinates">GRID: BOUNDING BOX [-5, -5, -5] TO [5, 5, 5]</p>
+          </div>
+          <div id="cad-canvas"></div>
+          
+          <div class="cad-controls">
+            <button class="cad-btn active" id="cad-wireframe-btn" title="Toggle Wireframe">
+              <i class="fa-solid fa-border-none"></i>
+            </button>
+            <button class="cad-btn" id="cad-grid-btn" title="Toggle Helper Grid">
+              <i class="fa-solid fa-grid-2">#</i>
+            </button>
+            <button class="cad-btn" id="cad-rotate-btn" title="Stop Auto-Rotation">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button class="cad-btn" id="cad-reset-btn" title="Reset View">
+              <i class="fa-solid fa-arrows-spin"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Sidebar Info -->
+        <div class="cad-info-panel">
+          <div class="cad-details">
+            <div class="info-card">
+              <h4><i class="fa-solid fa-layer-group"></i> QA/QC Drawing Verification</h4>
+              <p>Aadil matches actual physical site piping spools directly against Approved-for-Construction (IFC) isometric blueprints and P&ID schematics, verifying orientation, grade, and line slope angles.</p>
+            </div>
+            
+            <div class="info-card">
+              <h4><i class="fa-solid fa-microchip"></i> Engineering Simulation</h4>
+              <p>Capable of navigating 3D software environments including AutoCAD 2D, Autodesk Fusion 360, SolidWorks, and Autodesk Navisworks Freedom for virtual model checking and clash analysis.</p>
+            </div>
+            
+            <div class="info-card">
+              <h4><i class="fa-solid fa-file-shield"></i> Piping Inspection Compliance</h4>
+              <p>Reviews welding alignments, verifies Non-Destructive Testing (NDT) records, monitors test package check-offs, and documents compliance to ASME B31.3 specifications.</p>
+            </div>
+          </div>
+          
+          <div style="font-size: 0.8rem; color: var(--text-muted); border-top: var(--border-glass); padding-top: 16px;">
+            <i class="fa-solid fa-mouse-pointer"></i> <strong>Mouse Controls:</strong> Left-click + drag to rotate | Right-click + drag to pan | Scroll wheel to zoom.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Controls & S-Curve Section -->
+  <section id="planning-dashboard" style="border-top: var(--border-glass); background: rgba(10, 15, 30, 0.3);">
+    <div class="container">
+      <h2 class="section-title gradient-text">Project Controls & QA Dashboard</h2>
+      <p class="section-subtitle">
+        Drag the timeline slider to simulate an EPC project lifecycle. Observe how planning schedules, S-curves, and QA/QC inspection tasks sync at different stages.
+      </p>
+
+      <div class="scurve-panel glass-panel">
+        <!-- Live SVG Chart -->
+        <div class="scurve-chart-box">
+          <svg viewBox="0 0 400 200" width="100%" height="220" style="background:#070d18; border-radius: 8px; overflow: visible;">
+            <!-- Grid Lines -->
+            <line x1="40" y1="20" x2="40" y2="170" stroke="#1e293b" stroke-width="1" />
+            <line x1="40" y1="170" x2="380" y2="170" stroke="#1e293b" stroke-width="1" />
+            <line x1="40" y1="95" x2="380" y2="95" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4" />
+            
+            <!-- Axis Labels -->
+            <text x="35" y="175" fill="#64748b" font-size="8" font-family="monospace" text-anchor="end">0%</text>
+            <text x="35" y="98" fill="#64748b" font-size="8" font-family="monospace" text-anchor="end">50%</text>
+            <text x="35" y="23" fill="#64748b" font-size="8" font-family="monospace" text-anchor="end">100%</text>
+            
+            <text x="40" y="182" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">Start</text>
+            <text x="210" y="182" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">Midpoint</text>
+            <text x="380" y="182" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">Handover</text>
+            
+            <!-- Planned S-Curve (Base Line) -->
+            <path d="M 40 170 Q 150 170 210 95 T 380 20" fill="none" stroke="#0056b3" stroke-width="2.5" stroke-dasharray="2" />
+            
+            <!-- Actual Progress Curve (Drawn Dynamically) -->
+            <path id="actual-path" d="M 40 170" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" />
+            
+            <!-- Dynamic Tracker Pointer -->
+            <circle id="tracker-dot" cx="40" cy="170" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+          
+          <div style="display:flex; justify-content:space-around; font-size: 0.75rem; font-family: var(--font-mono); margin-top: 10px;">
+            <span style="color:#0056b3;"><i class="fa-solid fa-minus"></i> Planned S-Curve</span>
+            <span style="color:#00e5ff;"><i class="fa-solid fa-minus"></i> Actual Construction Curve</span>
+            <span style="color:#f59e0b;"><i class="fa-solid fa-circle"></i> Active Phase Marker</span>
+          </div>
+
+          <div class="scurve-slider-wrap">
+            <label for="scurve-range">
+              <span>PROJECT TIMELINE SIMULATION</span>
+              <span id="scurve-pct">PROGRESS: 0%</span>
+            </label>
+            <input type="range" id="scurve-range" class="scurve-slider" min="0" max="100" value="0">
+          </div>
+        </div>
+
+        <!-- Dynamic Content Display -->
+        <div class="phase-display">
+          <div class="phase-badge" id="phase-badge">Phase 1: Engineering</div>
+          <div class="phase-info">
+            <h3 id="phase-title">Kickoff & Review</h3>
+            <p id="phase-desc" style="margin-bottom: 16px;">
+              Reviewing isometric drafts, drafting inspection plans, setting up project controls structures.
+            </p>
+            <ul class="phase-tasks" id="phase-tasks-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard - QA/QC Punch list Simulation -->
+  <section id="punchlist-game" style="border-top: var(--border-glass);">
+    <div class="container">
+      <h2 class="section-title gradient-text">ADNOC QA/QC Punch List Simulator</h2>
+      <p class="section-subtitle">
+        Aadil successfully managed and tracked over 40,000+ items during the IGD Expansion Phase 2 on Das Island. Click to "Resolve" the pending punches below to ready the systems for handover.
+      </p>
+
+      <div class="dashboard-grid glass-panel">
+        <!-- Metrics Column -->
+        <div class="db-metrics">
+          <div class="metric-card">
+            <h5>Total Managed items</h5>
+            <div class="metric-num">40,000+</div>
+          </div>
+          <div class="metric-card">
+            <h5>Inspected / Closed</h5>
+            <div class="metric-num highlight" id="closed-count">39,997</div>
+          </div>
+          <div class="metric-card">
+            <h5>Pending Punch</h5>
+            <div class="metric-num warning-color" id="pending-count">3</div>
+          </div>
+          <div class="metric-card">
+            <h5>HCS Commissioning</h5>
+            <div class="metric-num highlight" style="color: #22c55e;">Ready</div>
+          </div>
+          
+          <div class="progress-radial-box">
+            <div class="progress-bar-container">
+              <div class="bar-label-row">
+                <span>SYSTEM HANDOVER READINESS</span>
+                <span id="handover-pct-label">99.99%</span>
+              </div>
+              <div class="bar-outer">
+                <div class="bar-inner" id="handover-progress-bar" style="width: 99.92%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Punch List -->
+        <div class="punch-list-box">
+          <div class="punch-list-title">
+            <span>Pending Punch Items (Cat B/C)</span>
+            <span class="mono" style="font-size: 0.8rem; color: var(--accent);">CLIENT: ADNOC LNG</span>
+          </div>
+
+          <div class="punch-item" id="punch-1">
+            <button class="punch-check-btn" onclick="resolvePunch('punch-1', 'B')"><i class="fa-solid fa-check"></i></button>
+            <div>
+              <div class="punch-meta">TAG-PL-023 | SPOOL-SP-04</div>
+              <div class="punch-desc">Incorrect bolts tightening torque value on flange connection</div>
+              <div class="punch-loc">Das Island - Utility Piping Deck</div>
+            </div>
+            <span class="punch-severity b">CAT B</span>
+          </div>
+
+          <div class="punch-item" id="punch-2">
+            <button class="punch-check-btn" onclick="resolvePunch('punch-2', 'B')"><i class="fa-solid fa-check"></i></button>
+            <div>
+              <div class="punch-meta">TAG-HVAC-FN-102</div>
+              <div class="punch-desc">Missing vibration isolator pads on fresh air intake fan assembly</div>
+              <div class="punch-loc">Building 14 - Control Room</div>
+            </div>
+            <span class="punch-severity b">CAT B</span>
+          </div>
+
+          <div class="punch-item" id="punch-3">
+            <button class="punch-check-btn" onclick="resolvePunch('punch-3', 'C')"><i class="fa-solid fa-check"></i></button>
+            <div>
+              <div class="punch-meta">TAG-PI-402 | INSTRUMENT</div>
+              <div class="punch-desc">Pressure gauge dial lens dusty, needs cleaning before inspection</div>
+              <div class="punch-loc">Offshore manifold station</div>
+            </div>
+            <span class="punch-severity c">CAT C</span>
+          </div>
+
+          <!-- Handover Status Alert -->
+          <div class="completion-alert" id="completion-alert">
+            <i class="fa-solid fa-circle-check" style="font-size: 1.5rem;"></i>
+            <div>
+              <strong style="display:block;">ALL PUNCH ITEMS CLOSED!</strong>
+              System Dossiers compiled & submitted to HCS-ICAPS database. Ready for client sign-off.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Competencies Section -->
+  <section id="skills" style="border-top: var(--border-glass); background: rgba(10, 15, 30, 0.2);">
+    <div class="container">
+      <h2 class="section-title gradient-text">Core Competencies & Capabilities</h2>
+      <p class="section-subtitle">
+        Bridging the gap between site execution, regulatory standards, and scheduling software.
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill-card glass-panel">
+          <div class="skill-icon-box">
+            <i class="fa-solid fa-file-circle-check"></i>
+          </div>
+          <h3>QA/QC & Site Handover</h3>
+          <p>Coordination of inspection walkdowns, compilation of system dossiers, tracking NCR (Non-Conformance Reports), and resolving punch items to enable prompt project close-out.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">ITP & MIR</span>
+            <span class="skill-tag">HCS-ICAPS</span>
+            <span class="skill-tag">Dossier Compilation</span>
+          </div>
+        </div>
+
+        <div class="skill-card glass-panel">
+          <div class="skill-icon-box">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <h3>Planning & Scheduling</h3>
+          <p>Expert in Primavera P6 and MS Project for progress reporting, look-ahead plans, S-curve plotting, critical path analysis, and subcontractor schedule alignment.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Primavera P6</span>
+            <span class="skill-tag">S-curves</span>
+            <span class="skill-tag">EVM Tracking</span>
+          </div>
+        </div>
+
+        <div class="skill-card glass-panel">
+          <div class="skill-icon-box">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <h3>Piping & Mechanical</h3>
+          <p>Reviewing P&ID flow sheets, interpreting complex piping isometric diagrams, checking spool dimensions, and verifying HVAC/MEP installations against project standards.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">ASME B31.3</span>
+            <span class="skill-tag">P&ID Analysis</span>
+            <span class="skill-tag">MEP/HVAC Systems</span>
+          </div>
+        </div>
+
+        <div class="skill-card glass-panel">
+          <div class="skill-icon-box">
+            <i class="fa-solid fa-pen-ruler"></i>
+          </div>
+          <h3>CAD & Design</h3>
+          <p>Developing 2D layouts and 3D prototypes. Fluent in modeling software for mechanical parts, pipe routing checks, and structural steel designs.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">AutoCAD 2D</span>
+            <span class="skill-tag">Fusion 360</span>
+            <span class="skill-tag">SolidWorks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience Timeline Section -->
+  <section id="experience" style="border-top: var(--border-glass);">
+    <div class="container">
+      <h2 class="section-title gradient-text">Professional Experience</h2>
+      <p class="section-subtitle">
+        A timeline of site achievements and planning execution in the UAE energy sector.
+      </p>
+
+      <div class="timeline">
+        <!-- Position 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
+            <div class="timeline-header">
+              <h3 class="job-title">
+                Mechanical Engineer <span>Procurement & Project Controls (QA Support)</span>
+              </h3>
+              <div class="job-meta">
+                <span class="job-date">August 2025 – March 2026</span>
+                <div class="job-loc">Medcentra Trading LLC, UAE</div>
+              </div>
+            </div>
+            <p class="job-desc-short">
+              Coordinated technical evaluation, material submittals, and procurement loops for mechanical systems, HVAC equipment, and oil & gas materials.
+            </p>
+            <button class="job-expand-btn">Read Accomplishments <i class="fa-solid fa-chevron-down"></i></button>
+            
+            <div class="job-details-expand">
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Coordinated procurement of mechanical equipment, oil & gas, construction materials, HVAC, and industrial components in line with specifications.</li>
+                <li><i class="fa-solid fa-check"></i> Supported RFQ preparation, technical bid evaluations, material sourcing, and vendor selection under tight project budgets.</li>
+                <li><i class="fa-solid fa-check"></i> Verified vendor submissions, technical data sheets, and material test certificates against client requisitions.</li>
+                <li><i class="fa-solid fa-check"></i> Maintained comprehensive procurement progress logs, tracking approvals and lead times to protect project schedule.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
+            <div class="timeline-header">
+              <h3 class="job-title">
+                Mechanical Engineer <span>Technical Documentation, QA/QC & Handover</span>
+              </h3>
+              <div class="job-meta">
+                <span class="job-date">October 2023 – August 2025</span>
+                <div class="job-loc">Target Engineering Construction Co. LLC, UAE</div>
+              </div>
+            </div>
+            <p class="job-desc-short">
+              Deployed on <strong>ADNOC IGD Expansion Phase 2 (Das Island)</strong>. Spearheaded QA/QC reporting, piping check-offs, and final dossier handover compilation.
+            </p>
+            <button class="job-expand-btn">Read Accomplishments <i class="fa-solid fa-chevron-down"></i></button>
+            
+            <div class="job-details-expand">
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Tracked and managed a master database of over <strong>40,000+ punch list items</strong>, ensuring systematic close-out with ADNOC operations.</li>
+                <li><i class="fa-solid fa-check"></i> Assisted senior engineers in site inspections for piping, structures, and MEP systems under ADNOC Quality Standards and IFC blueprints.</li>
+                <li><i class="fa-solid fa-check"></i> Conducted detailed piping system walkdowns, compiled pre-commissioning packages, and submitted checklists via the Handover Control System (HCS).</li>
+                <li><i class="fa-solid fa-check"></i> Prepared weekly QA/QC reports, monitored non-conformance tracking, and coordinated task closure with planning and consortium partners.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
+            <div class="timeline-header">
+              <h3 class="job-title">
+                Co-Founder & Mechanical Design Lead <span>Engineering Startup</span>
+              </h3>
+              <div class="job-meta">
+                <span class="job-date">March 2021 – March 2023</span>
+                <div class="job-loc">Ohleven Endeavours OPC Pvt Ltd, India</div>
+              </div>
+            </div>
+            <p class="job-desc-short">
+              Led prototyping, mechanical hardware modeling, and R&D for engineering systems, leading to a registered patent.
+            </p>
+            <button class="job-expand-btn">Read Accomplishments <i class="fa-solid fa-chevron-down"></i></button>
+            
+            <div class="job-details-expand">
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Designed and built functional prototypes of mechanical systems, drafting assemblies in SolidWorks and Fusion 360.</li>
+                <li><i class="fa-solid fa-check"></i> Filed patent application for a hybrid electric scooter chassis: **Patent Application No. 381521001**.</li>
+                <li><i class="fa-solid fa-check"></i> Managed design lifecycle from initial napkin sketch to physical fabrication and testing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notable Projects Section -->
+  <section id="projects" style="border-top: var(--border-glass); background: rgba(10, 15, 30, 0.2);">
+    <div class="container">
+      <h2 class="section-title gradient-text">Engineering Design & Innovations</h2>
+      <p class="section-subtitle">
+        Innovative research, patented designs, and sustainable system concepts.
+      </p>
+
+      <div class="projects-grid">
+        <div class="project-card glass-panel">
+          <div>
+            <div class="project-header">
+              <div class="project-icon"><i class="fa-solid fa-charging-station"></i></div>
+              <span class="project-patent-badge">PATENT APPLIED</span>
+            </div>
+            <h3>Dynamic Electro Scooter</h3>
+            <p>A hybrid scooter design filed under patent registration number 381521001. Features a custom structural frame engineered to optimize battery heat dissipation and distribution.</p>
+          </div>
+          <div class="project-tags">
+            <span class="skill-tag">Chassis Design</span>
+            <span class="skill-tag">SolidWorks</span>
+            <span class="skill-tag">Thermodynamics</span>
+          </div>
+        </div>
+
+        <div class="project-card glass-panel">
+          <div>
+            <div class="project-header">
+              <div class="project-icon"><i class="fa-solid fa-oil-well"></i></div>
+              <span class="project-patent-badge" style="background:rgba(0,229,255,0.08); color:var(--primary); border-color:rgba(0,229,255,0.2);">INNOVATION</span>
+            </div>
+            <h3>OSTOV</h3>
+            <p>An innovative waste-oil reuse and filtration loop system developed through self-directed modeling. Targets localized fuel reclamation for industrial burners.</p>
+          </div>
+          <div class="project-tags">
+            <span class="skill-tag">Fluid Filtration</span>
+            <span class="skill-tag">Piping Layout</span>
+            <span class="skill-tag">Prototyping</span>
+          </div>
+        </div>
+
+        <div class="project-card glass-panel">
+          <div>
+            <div class="project-header">
+              <div class="project-icon"><i class="fa-solid fa-leaf"></i></div>
+              <span class="project-patent-badge" style="background:rgba(0,229,255,0.08); color:var(--primary); border-color:rgba(0,229,255,0.2);">CONCEPT</span>
+            </div>
+            <h3>D-CARB</h3>
+            <p>An algae-based biological carbon capture scrubber concept designed for mounting on localized ventilation exhaust systems within high-density smart cities.</p>
+          </div>
+          <div class="project-tags">
+            <span class="skill-tag">HVAC Ducting</span>
+            <span class="skill-tag">Decarbonisation</span>
+            <span class="skill-tag">Fusion 360</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Education Section -->
+  <section id="certifications" style="border-top: var(--border-glass);">
+    <div class="container">
+      <h2 class="section-title gradient-text">Certifications & Education</h2>
+      <p class="section-subtitle">
+        Ongoing continuous professional development in planning and quality assurance.
+      </p>
+
+      <div class="cert-edu-grid">
+        <!-- Certifications -->
+        <div>
+          <h3 style="margin-bottom: 24px; color: var(--primary);">Certifications</h3>
+          <div class="cert-list">
+            <div class="cert-item">
+              <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <div class="cert-name">Oracle Primavera P6</div>
+                <div class="cert-issuer">Udemy (Certified)</div>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <div class="cert-name">MEPF Drafting Diploma</div>
+                <div class="cert-issuer">Tritech Design Academy</div>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <div class="cert-name">Product Design</div>
+                <div class="cert-issuer">NPTEL, IIT Roorkee</div>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <div class="cert-name">Prompt Engineering</div>
+                <div class="cert-issuer">Vanderbilt / Coursera</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="edu-card">
+          <h3 style="margin-bottom: 24px; color: var(--primary);">Education</h3>
+          <div class="glass-panel" style="background: rgba(15, 23, 42, 0.25);">
+            <div class="edu-item">
+              <div class="edu-degree">Bachelor of Engineering (B.E.)</div>
+              <div class="edu-school">Mechanical Engineering</div>
+              <div class="edu-meta">Aarupadai Veedu Institute of Technology, Chennai (2018 - 2022)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Panel Section -->
+  <section id="contact" style="border-top: var(--border-glass); background: rgba(7, 10, 19, 0.6);">
+    <div class="container contact-wrapper">
+      <h2 class="section-title gradient-text">Get In Touch</h2>
+      <p class="section-subtitle" style="margin-bottom: 30px;">
+        Available for interviews, site engineering consultations, and planning engineer positions in Abu Dhabi, Dubai, Sharjah, or offshore UAE.
+      </p>
+
+      <div class="contact-grid">
+        <a href="mailto:aadilshaoffshore@gmail.com" class="contact-card">
+          <i class="fa-solid fa-envelope"></i>
+          <h4>Email Address</h4>
+          <span>aadilshaoffshore@gmail.com</span>
+        </a>
+        <a href="https://wa.me/971508277121" class="contact-card" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i>
+          <h4>WhatsApp</h4>
+          <span>+971 508277121</span>
+        </a>
+        <a href="tel:+971508277121" class="contact-card">
+          <i class="fa-solid fa-phone"></i>
+          <h4>Call Direct (UAE)</h4>
+          <span>+971 508277121</span>
+        </a>
+      </div>
+      
+      <p class="mono" style="color: var(--primary); font-size: 0.85rem;">
+        <i class="fa-solid fa-location-dot"></i> Base: Muweilah, Sharjah, United Arab Emirates
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="mailto:aadilshaoffshore@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://wa.me/971508277121" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+      </div>
+      <p class="mono" style="color: var(--text-muted);">
+        &copy; 2026 Aadil Sha Jabbar. Designed for Mechanical & QA/QC Handover Excellence.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // ---------- Typed Subtitle Effect ----------
+    const words = ["QA/QC & Handover Coordinator", "Planning & Primavera P6 Engineer", "MEP & Piping Specialist"];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typedTextSpan = document.getElementById("typed-subtitle");
+
+    function type() {
+      const currentWord = words[wordIndex];
+      if (isDeleting) {
+        typedTextSpan.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typedTextSpan.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 30 : 60;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        typeSpeed = 2000; // Wait at end of word
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        typeSpeed = 500; // Pause before typing next word
+      }
+
+      setTimeout(type, typeSpeed);
+    }
+    document.addEventListener("DOMContentLoaded", type);
+
+    // ---------- Accordion / Expandable Timeline ----------
+    function toggleTimelineItem(card) {
+      const item = card.parentElement;
+      
+      // Close other timeline items (optional, but clean)
+      document.querySelectorAll('.timeline-item').forEach(el => {
+        if (el !== item) {
+          el.classList.remove('expanded');
+        }
+      });
+      
+      item.classList.toggle('expanded');
+    }
+
+    // ---------- Interactive Punch List Simulation Logic ----------
+    let closedCount = 39997;
+    let pendingCount = 3;
+    const severityValues = { 'punch-1': 'B', 'punch-2': 'B', 'punch-3': 'C' };
+
+    function resolvePunch(itemId, cat) {
+      const item = document.getElementById(itemId);
+      if (item.classList.contains('resolved')) return;
+
+      item.classList.add('resolved');
+      closedCount++;
+      pendingCount--;
+
+      document.getElementById('closed-count').textContent = closedCount.toLocaleString();
+      document.getElementById('pending-count').textContent = pendingCount;
+      
+      // Disable the button to prevent multiple clicks
+      item.querySelector('.punch-check-btn').style.pointerEvents = 'none';
+
+      // Update progress bar
+      let newProgress = 99.92 + ((3 - pendingCount) * 0.026);
+      if (newProgress >= 100) newProgress = 100;
+      
+      const bar = document.getElementById('handover-progress-bar');
+      const pctLabel = document.getElementById('handover-pct-label');
+      bar.style.width = newProgress + '%';
+      pctLabel.textContent = newProgress.toFixed(2) + '%';
+
+      if (pendingCount === 0) {
+        document.getElementById('completion-alert').classList.add('show');
+        // trigger mini css confetti
+        triggerVisualGlow();
+      }
+    }
+
+    function triggerVisualGlow() {
+      const barOuter = document.querySelector('.bar-outer');
+      barOuter.style.boxShadow = '0 0 25px #00e5ff';
+      setTimeout(() => {
+        barOuter.style.boxShadow = 'none';
+      }, 1000);
+    }
+
+    // ---------- Interactive S-Curve Scheduler Simulation ----------
+    const projectPhases = [
+      {
+        progress: 0,
+        badge: "Phase 1: Engineering Review & Prep",
+        title: "Piping & Quality Planning Review",
+        desc: "Laying out execution check sheets, coordinating standards compliance checklists, reviewing engineering drawing packages before site kickoff.",
+        tasks: [
+          "Study Approved-for-Construction (IFC) piping isometric blueprints.",
+          "Prepare Inspection & Test Plans (ITPs) tailored for high-pressure lines.",
+          "Establish Primavera P6 Work Breakdown Structure (WBS)."
+        ],
+        coordX: 40,
+        coordY: 170
+      },
+      {
+        progress: 25,
+        badge: "Phase 2: Procurement Logistics",
+        title: "Material Clearance & Vendor Verification",
+        desc: "Inspecting received bulk pipe spools, valves, HVAC fan dampers, and matching physical mill test certificates to ADNOC client requirements.",
+        tasks: [
+          "Execute Material Inspection Requests (MIR) for piping deliveries.",
+          "Confirm vendor heat numbers match compliance logs.",
+          "Track material arrival dates in Primavera P6 schedule updates."
+        ],
+        coordX: 120,
+        coordY: 155
+      },
+      {
+        progress: 50,
+        badge: "Phase 3: Site Installation",
+        title: "Mechanical & Piping Fit-Up",
+        desc: "Monitoring spool assembly fits, verifying weld gaps, observing dimensional alignment, and overseeing initial pressure/flow setup on site.",
+        tasks: [
+          "Oversee piping structural alignments to limits specified on isometric sheets.",
+          "Verify welder qualifications and log welder stamps on completed joints.",
+          "Track progress actuals against weekly target schedules."
+        ],
+        coordX: 210,
+        coordY: 95
+      },
+      {
+        progress: 75,
+        badge: "Phase 4: Inspection & Testing",
+        title: "NDT & Line Walkdown Checks",
+        desc: "Executing line inspections, coordinating Non-Destructive Testing (NDT), identifying paint/weld defects, and initiating punch database items.",
+        tasks: [
+          "Conduct site walkthroughs to draft preliminary system walk lists.",
+          "Inspect hydrostatic test headers and witness pressure test execution.",
+          "Register QA checklist discrepancies in active punch list records."
+        ],
+        coordX: 300,
+        coordY: 48
+      },
+      {
+        progress: 100,
+        badge: "Phase 5: System Handover",
+        title: "Final Close-Out & HCS Compilation",
+        desc: "Closing remaining Category-B punch checklist findings, uploading final dossiers to HCS database, and securing operational signature checks.",
+        tasks: [
+          "Close final field walk items for piping systems.",
+          "Compile pre-commissioning documentation folders.",
+          "Hand over operational packages via HCS database system."
+        ],
+        coordX: 380,
+        coordY: 20
+      }
+    ];
+
+    const rangeInput = document.getElementById('scurve-range');
+    const actualPath = document.getElementById('actual-path');
+    const trackerDot = document.getElementById('tracker-dot');
+
+    rangeInput.addEventListener('input', function() {
+      const value = parseInt(this.value);
+      document.getElementById('scurve-pct').textContent = `PROGRESS: ${value}%`;
+      
+      // Update SVG path for actual progress
+      updateActualCurve(value);
+      
+      // Update dynamic phase details text
+      updatePhaseDetails(value);
+    });
+
+    function updateActualCurve(pctValue) {
+      // Draw actual path progress based on slider position
+      let pathString = "M 40 170";
+      
+      if (pctValue > 0) {
+        const segs = Math.ceil(pctValue / 25);
+        for(let i = 1; i <= segs; i++) {
+          const prev = projectPhases[i-1];
+          const curr = projectPhases[i];
+          
+          if (pctValue >= i * 25) {
+            pathString += ` Q ${prev.coordX + (curr.coordX - prev.coordX)/2} ${prev.coordY} ${curr.coordX} ${curr.coordY}`;
+          } else {
+            // interpolation for active segment
+            const ratio = (pctValue - (i-1)*25) / 25;
+            const targetX = prev.coordX + (curr.coordX - prev.coordX) * ratio;
+            const targetY = prev.coordY + (curr.coordY - prev.coordY) * ratio;
+            pathString += ` Q ${prev.coordX + (targetX - prev.coordX)/2} ${prev.coordY} ${targetX} ${targetY}`;
+            
+            // set dot position
+            trackerDot.setAttribute('cx', targetX);
+            trackerDot.setAttribute('cy', targetY);
+          }
+        }
+      } else {
+        trackerDot.setAttribute('cx', 40);
+        trackerDot.setAttribute('cy', 170);
+      }
+      
+      actualPath.setAttribute('d', pathString);
+    }
+
+    function updatePhaseDetails(pctValue) {
+      // Find current phase based on percentage range
+      let phaseIndex = 0;
+      if (pctValue < 20) phaseIndex = 0;
+      else if (pctValue < 45) phaseIndex = 1;
+      else if (pctValue < 70) phaseIndex = 2;
+      else if (pctValue < 90) phaseIndex = 3;
+      else phaseIndex = 4;
+      
+      const phase = projectPhases[phaseIndex];
+      
+      document.getElementById('phase-badge').textContent = phase.badge;
+      document.getElementById('phase-title').textContent = phase.title;
+      document.getElementById('phase-desc').textContent = phase.desc;
+      
+      // Update tasks list
+      const list = document.getElementById('phase-tasks-list');
+      list.innerHTML = '';
+      phase.tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fa-solid fa-arrow-right-long"></i> <span>${task}</span>`;
+        list.appendChild(li);
+      });
+    }
+
+    // Initialize phase details
+    updatePhaseDetails(0);
+
+
+    // ---------- Three.js Implementation for Interactive Graphics ----------
+    
+    // Scene 1: Hero Mesh Visualizer (Wireframe Geometry Flow)
+    const heroBox = document.getElementById('hero-3d-box');
+    const heroScene = new THREE.Scene();
+    const heroCamera = new THREE.PerspectiveCamera(45, heroBox.offsetWidth / heroBox.offsetHeight, 0.1, 100);
+    heroCamera.position.z = 25;
+    
+    const heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    heroRenderer.setSize(heroBox.offsetWidth, heroBox.offsetHeight);
+    heroRenderer.setPixelRatio(window.devicePixelRatio);
+    heroBox.appendChild(heroRenderer.domElement);
+    
+    // Add dynamic light
+    const pointLight = new THREE.PointLight(0x00e5ff, 2, 50);
+    pointLight.position.set(5, 5, 10);
+    heroScene.add(pointLight);
+    
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.15);
+    heroScene.add(ambientLight);
+    
+    // Engineering Lattice Geometry (Torus Knot)
+    const latticeGeo = new THREE.TorusKnotGeometry(6, 1.8, 120, 16);
+    const latticeMat = new THREE.MeshBasicMaterial({
+      color: 0x0056b3,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.25
+    });
+    const latticeMesh = new THREE.Mesh(latticeGeo, latticeMat);
+    heroScene.add(latticeMesh);
+
+    // Glowing core particles
+    const particleGeo = new THREE.SphereGeometry(4, 32, 16);
+    const particleMat = new THREE.MeshBasicMaterial({
+      color: 0x00e5ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.65
+    });
+    const particleMesh = new THREE.Mesh(particleGeo, particleMat);
+    heroScene.add(particleMesh);
+
+    // Interaction with Mouse Move
+    let mouseX = 0, mouseY = 0;
+    heroBox.addEventListener('mousemove', (e) => {
+      const rect = heroBox.getBoundingClientRect();
+      mouseX = ((e.clientX - rect.left) / heroBox.offsetWidth) * 2 - 1;
+      mouseY = -((e.clientY - rect.top) / heroBox.offsetHeight) * 2 + 1;
+    });
+
+    function animateHero() {
+      requestAnimationFrame(animateHero);
+      
+      // Smooth movement tracking mouse
+      latticeMesh.rotation.x += 0.003;
+      latticeMesh.rotation.y += 0.005;
+      
+      particleMesh.rotation.x -= 0.005;
+      particleMesh.rotation.z += 0.003;
+      
+      // subtle mouse reaction
+      latticeMesh.position.x += (mouseX * 2 - latticeMesh.position.x) * 0.05;
+      latticeMesh.position.y += (mouseY * 2 - latticeMesh.position.y) * 0.05;
+      
+      heroRenderer.render(heroScene, heroCamera);
+    }
+    animateHero();
+
+    // Scene 2: CAD Viewport Sandbox (Connecting Spool Pipes)
+    const cadBox = document.getElementById('cad-canvas');
+    const cadScene = new THREE.Scene();
+    cadScene.background = new THREE.Color(0x090e1a);
+    
+    const cadCamera = new THREE.PerspectiveCamera(50, cadBox.offsetWidth / cadBox.offsetHeight, 0.1, 100);
+    cadCamera.position.set(10, 8, 12);
+    cadCamera.lookAt(0, 0, 0);
+
+    const cadRenderer = new THREE.WebGLRenderer({ antialias: true });
+    cadRenderer.setSize(cadBox.offsetWidth, cadBox.offsetHeight);
+    cadRenderer.setPixelRatio(window.devicePixelRatio);
+    cadBox.appendChild(cadRenderer.domElement);
+
+    // Add grids
+    const gridHelper = new THREE.GridHelper(20, 20, 0x00e5ff, 0x1e293b);
+    gridHelper.position.y = -4;
+    cadScene.add(gridHelper);
+    
+    // Ambient and directional lighting
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(10, 20, 15);
+    cadScene.add(dirLight);
+    
+    const fillLight = new THREE.DirectionalLight(0x0056b3, 0.8);
+    fillLight.position.set(-10, -5, -15);
+    cadScene.add(fillLight);
+
+    // Create 3D Piping Network Group
+    const pipeGroup = new THREE.Group();
+    
+    // Pipe Materials
+    const shinyMetalMat = new THREE.MeshStandardMaterial({
+      color: 0x8892b0,
+      metalness: 0.9,
+      roughness: 0.1,
+      transparent: true,
+      opacity: 0.9
+    });
+    
+    const glowingCoreMat = new THREE.MeshBasicMaterial({
+      color: 0x00e5ff,
+      wireframe: true
+    });
+
+    // Generate procedural pipe sections
+    const pipeSegments = [];
+    
+    // Helper to create pipe spools
+    function createPipeSpool(x1, y1, z1, x2, y2, z2, radius = 0.5) {
+      const p1 = new THREE.Vector3(x1, y1, z1);
+      const p2 = new THREE.Vector3(x2, y2, z2);
+      const distance = p1.distanceTo(p2);
+      
+      const geom = new THREE.CylinderGeometry(radius, radius, distance, 16);
+      // Align cylinder with path vector
+      const position = p2.clone().add(p1).multiplyScalar(0.5);
+      const direction = p2.clone().sub(p1).normalize();
+      
+      const mesh = new THREE.Mesh(geom, shinyMetalMat);
+      const wireMesh = new THREE.Mesh(geom, glowingCoreMat);
+      
+      // Orient the cylinder
+      const alignAxis = new THREE.Vector3(0, 1, 0);
+      mesh.quaternion.setFromUnitVectors(alignAxis, direction);
+      mesh.position.copy(position);
+      
+      wireMesh.quaternion.setFromUnitVectors(alignAxis, direction);
+      wireMesh.position.copy(position);
+      wireMesh.scale.multiplyScalar(1.02);
+      wireMesh.visible = false; // toggled via wireframe button
+
+      pipeGroup.add(mesh);
+      pipeGroup.add(wireMesh);
+      pipeSegments.push({ solid: mesh, wire: wireMesh });
+      
+      // Add joint elbows (spheres)
+      const jointGeom = new THREE.SphereGeometry(radius * 1.3, 16, 16);
+      const jointMesh = new THREE.Mesh(jointGeom, shinyMetalMat);
+      jointMesh.position.copy(p1);
+      pipeGroup.add(jointMesh);
+      
+      const jointWireMesh = new THREE.Mesh(jointGeom, glowingCoreMat);
+      jointWireMesh.position.copy(p1);
+      jointWireMesh.scale.multiplyScalar(1.02);
+      jointWireMesh.visible = false;
+      pipeGroup.add(jointWireMesh);
+      
+      pipeSegments.push({ solid: jointMesh, wire: jointWireMesh });
+    }
+
+    // Draw an engineering piping manifold network
+    createPipeSpool(-4, 0, 0, 0, 0, 0);
+    createPipeSpool(0, 0, 0, 0, 3, 0);
+    createPipeSpool(0, 3, 0, 4, 3, 0);
+    createPipeSpool(0, 0, 0, 0, 0, -4);
+    createPipeSpool(0, 0, -4, 3, 0, -4);
+    createPipeSpool(0, 3, 0, -3, 3, 4);
+
+    cadScene.add(pipeGroup);
+
+    // Dynamic rotation variables
+    let isAutoRotating = true;
+    let isWireframeOnly = false;
+    let isGridVisible = true;
+
+    // Interactive Drag Orbit Variables
+    let isDragging = false;
+    let previousMousePosition = { x: 0, y: 0 };
+    
+    cadBox.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      isAutoRotating = false;
+      document.getElementById('cad-rotate-btn').classList.remove('active');
+    });
+
+    cadBox.addEventListener('mousemove', (e) => {
+      const deltaMove = {
+        x: e.offsetX - previousMousePosition.x,
+        y: e.offsetY - previousMousePosition.y
+      };
+
+      if (isDragging) {
+        const deltaRotationQuaternion = new THREE.Quaternion()
+          .setFromEuler(new THREE.Euler(
+            (deltaMove.y * 0.005),
+            (deltaMove.x * 0.005),
+            0,
+            'XYZ'
+          ));
+        
+        pipeGroup.quaternion.multiplyQuaternions(deltaRotationQuaternion, pipeGroup.quaternion);
+        
+        // update coordinate display overlay
+        document.getElementById('cad-coordinates').textContent = 
+          `X ROT: ${(pipeGroup.rotation.x * 57.29).toFixed(1)}° | Y ROT: ${(pipeGroup.rotation.y * 57.29).toFixed(1)}°`;
+      }
+      
+      previousMousePosition = {
+        x: e.offsetX,
+        y: e.offsetY
+      };
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    // Control buttons listeners
+    document.getElementById('cad-wireframe-btn').addEventListener('click', function() {
+      isWireframeOnly = !isWireframeOnly;
+      this.classList.toggle('active');
+      
+      pipeSegments.forEach(seg => {
+        seg.solid.visible = !isWireframeOnly;
+        seg.wire.visible = isWireframeOnly;
+      });
+    });
+
+    document.getElementById('cad-grid-btn').addEventListener('click', function() {
+      isGridVisible = !isGridVisible;
+      this.classList.toggle('active');
+      gridHelper.visible = isGridVisible;
+    });
+
+    document.getElementById('cad-rotate-btn').addEventListener('click', function() {
+      isAutoRotating = !isAutoRotating;
+      this.classList.toggle('active');
+    });
+
+    document.getElementById('cad-reset-btn').addEventListener('click', function() {
+      pipeGroup.rotation.set(0, 0, 0);
+      pipeGroup.quaternion.set(0, 0, 0, 1);
+      document.getElementById('cad-coordinates').textContent = "GRID: BOUNDING BOX [-5, -5, -5] TO [5, 5, 5]";
+    });
+
+    function animateCad() {
+      requestAnimationFrame(animateCad);
+      
+      if (isAutoRotating) {
+        pipeGroup.rotation.y += 0.006;
+        pipeGroup.rotation.x += 0.002;
+      }
+      
+      cadRenderer.render(cadScene, cadCamera);
+    }
+    animateCad();
+
+    // Adjust renderer sizing dynamically
+    window.addEventListener('resize', () => {
+      // Hero scene
+      heroCamera.aspect = heroBox.offsetWidth / heroBox.offsetHeight;
+      heroCamera.updateProjectionMatrix();
+      heroRenderer.setSize(heroBox.offsetWidth, heroBox.offsetHeight);
+      
+      // CAD Sandbox
+      cadCamera.aspect = cadBox.offsetWidth / cadBox.offsetHeight;
+      cadCamera.updateProjectionMatrix();
+      cadRenderer.setSize(cadBox.offsetWidth, cadBox.offsetHeight);
+    });
+
+  </script>
+</body>
+</html>
