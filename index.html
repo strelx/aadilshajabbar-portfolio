@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aadil Sha Jabbar — Mechanical & QA/QC Engineer Portfolio</title>
+  <title>Aadil Sha Jabbar — QAQC & Planning Support Portfolio</title>
+  
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +29,7 @@
       --bg-dark: #070a13;
       --bg-card: rgba(15, 23, 42, 0.45);
       --bg-card-hover: rgba(30, 41, 59, 0.7);
+      --bg-nav: rgba(7, 10, 19, 0.75);
       
       /* ADNOC Navy & Cyber Cyber-blue theme */
       --primary: #00e5ff;       /* Neon Cyan */
@@ -41,6 +49,23 @@
       
       --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    
+    /* ---------- Light Theme ---------- */
+    [data-theme="light"] {
+      --bg-dark: #f5f5f5;
+      --bg-card: rgba(255, 255, 255, 0.6);
+      --bg-card-hover: rgba(240, 240, 240, 0.85);
+      --bg-nav: rgba(245, 245, 245, 0.8);
+      --primary: #0066ff; /* Soft blue */
+      --secondary: #0044aa;
+      --accent: #ff8800; /* Warm amber */
+      --text-main: #111111;
+      --text-muted: #555555;
+      --border-glass: 1px solid rgba(0, 0, 0, 0.08);
+      --border-glow: 1px solid rgba(0, 102, 255, 0.2);
+      --glow: 0 0 10px rgba(0, 102, 255, 0.1);
+      --glow-strong: 0 0 20px rgba(0, 102, 255, 0.25);
+    }
 
     /* ---------- Base Reset & Styling ---------- */
     * {
@@ -57,6 +82,7 @@
       color: var(--text-main);
       font-family: var(--font-body);
       overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
 
     body {
@@ -69,6 +95,7 @@
         linear-gradient(90deg, rgba(255, 255, 255, 0.004) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
 
     /* Custom Scrollbar */
@@ -145,7 +172,7 @@
       left: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(7, 10, 19, 0.7);
+      background: var(--bg-nav);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: var(--border-glass);
@@ -225,6 +252,34 @@
       background: var(--primary);
       color: var(--bg-dark);
       box-shadow: var(--glow-strong);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .theme-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--primary);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.2);
     }
 
     /* ---------- Hero Section ---------- */
@@ -1302,7 +1357,12 @@
         <li><a href="#experience">Timeline</a></li>
         <li><a href="#projects">Innovations</a></li>
       </ul>
-      <a href="#contact" class="nav-cta">Connect</a>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#contact" class="nav-cta">Connect</a>
+      </div>
     </div>
   </nav>
 
@@ -1314,10 +1374,10 @@
           <div class="pulse-dot"></div>
           Active Status: Open to UAE Opportunities
         </div>
-        <h1 class="hero-title gradient-text">Mechanical & QA/QC Engineer</h1>
+        <h1 class="hero-title gradient-text">QAQC & Planning Support</h1>
         <div class="hero-subtitle" id="typed-subtitle"></div>
         <p class="hero-desc">
-          Mechanical Engineer with 3+ years of UAE experience specializing in execution, quality control (QA/QC), system handover, and progress scheduling for large-scale EPC offshore and onshore Oil & Gas operations. Expert at bridging construction verification with planning data.
+          Mechanical Engineer with 3+ years of UAE experience specializing in project controls, planning support, quality assurance (QA/QC), and pre-commissioning handover compiled under ADNOC standards. Expert at translating field inspection metrics into Primavera P6 schedules.
         </p>
         <div class="hero-buttons">
           <a href="#cad-sandbox" class="btn btn-primary">
@@ -1695,6 +1755,34 @@
           <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
             <div class="timeline-header">
               <h3 class="job-title">
+                Technical Documentation & QA/QC Intern <span>Piping Engineering</span>
+              </h3>
+              <div class="job-meta">
+                <span class="job-date">August 2023 – September 2023</span>
+                <div class="job-loc">Armstech Engineers Pvt Ltd, India</div>
+              </div>
+            </div>
+            <p class="job-desc-short">
+              Supported piping inspection and QA documentation; reviewed P&IDs and isometric drawings for compliance.
+            </p>
+            <button class="job-expand-btn">Read Accomplishments <i class="fa-solid fa-chevron-down"></i></button>
+            
+            <div class="job-details-expand">
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Supported piping inspection and QA documentation, ensuring alignment with project requirements.</li>
+                <li><i class="fa-solid fa-check"></i> Reviewed P&IDs and isometric drawings for compliance with engineering standards.</li>
+                <li><i class="fa-solid fa-check"></i> Assisted in tracking welding and NDT activities, monitoring quality records and updating inspection logs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position 4 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
+            <div class="timeline-header">
+              <h3 class="job-title">
                 Co-Founder & Mechanical Design Lead <span>Engineering Startup</span>
               </h3>
               <div class="job-meta">
@@ -1712,6 +1800,61 @@
                 <li><i class="fa-solid fa-check"></i> Designed and built functional prototypes of mechanical systems, drafting assemblies in SolidWorks and Fusion 360.</li>
                 <li><i class="fa-solid fa-check"></i> Filed patent application for a hybrid electric scooter chassis: **Patent Application No. 381521001**.</li>
                 <li><i class="fa-solid fa-check"></i> Managed design lifecycle from initial napkin sketch to physical fabrication and testing.</li>
+                <li><i class="fa-solid fa-check"></i> Managed sales & operations and marketing coordination for the Edutech department.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position 5 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
+            <div class="timeline-header">
+              <h3 class="job-title">
+                Project Engineer <span>Torc</span>
+              </h3>
+              <div class="job-meta">
+                <span class="job-date">March 2019 – May 2020</span>
+                <div class="job-loc">Torc Industries, UAE</div>
+              </div>
+            </div>
+            <p class="job-desc-short">
+              Managed project schedules, progress tracking, and coordination between design and construction teams.
+            </p>
+            <button class="job-expand-btn">Read Accomplishments <i class="fa-solid fa-chevron-down"></i></button>
+            
+            <div class="job-details-expand">
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Developed Gantt charts and S‑curve simulations for EPC projects.</li>
+                <li><i class="fa-solid fa-check"></i> Implemented risk registers and mitigation plans.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position 6 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-panel" onclick="toggleTimelineItem(this)">
+            <div class="timeline-header">
+              <h3 class="job-title">
+                Freelance Graphic Designer <span>Self‑Employed</span>
+              </h3>
+              <div class="job-meta">
+                <span class="job-date">Jan 2018 – Dec 2018</span>
+                <div class="job-loc">Remote</div>
+              </div>
+            </div>
+            <p class="job-desc-short">
+              Created visual branding, logos, and marketing assets for tech startups and engineering firms.
+            </p>
+            <button class="job-expand-btn">Read Accomplishments <i class="fa-solid fa-chevron-down"></i></button>
+            
+            <div class="job-details-expand">
+              <ul>
+                <li><i class="fa-solid fa-check"></i> Delivered brand identity packages that improved client outreach.</li>
+                <li><i class="fa-solid fa-check"></i> Designed UI mockups using Figma and Adobe XD.</li>
               </ul>
             </div>
           </div>
@@ -1888,8 +2031,34 @@
 
   <!-- Scripts -->
   <script>
+    // ---------- Light/Dark Theme Switching ----------
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    
+    function updateThemeIcon(theme) {
+      const icon = themeToggleBtn.querySelector('i');
+      if (theme === 'light') {
+        icon.className = 'fa-solid fa-moon';
+      } else {
+        icon.className = 'fa-solid fa-sun';
+      }
+    }
+    
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('portfolio-theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+    
+    // Initialize theme icon on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      updateThemeIcon(currentTheme);
+    });
+
     // ---------- Typed Subtitle Effect ----------
-    const words = ["QA/QC & Handover Coordinator", "Planning & Primavera P6 Engineer", "MEP & Piping Specialist"];
+    const words = ["Project Control Engineer", "QAQC & Planning Support", "Primavera P6 Specialist"];
     let wordIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
